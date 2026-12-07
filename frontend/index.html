@@ -1,0 +1,50 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <meta name="theme-color" content="#0a111c">
+  <meta name="description" content="BLACKTRACE — inspect suspicious links with a two-model phishing risk classifier.">
+  <title>BLACKTRACE — Phishing URL Detection</title>
+  <link rel="stylesheet" href="/assets/style.css">
+  <script src="/assets/app.js" defer></script>
+  <link rel="stylesheet" href="/assets/blacktrace-results.css">
+</head>
+<body>
+  <div class="app-shell">
+    <aside class="sidebar" aria-label="Primary navigation">
+      <a class="identity" href="/" aria-label="BLACKTRACE home"><span class="brand-symbol" aria-hidden="true">◈</span><span>BLACK<span class="accent">TRACE</span><small>THREAT INTELLIGENCE</small></span></a>
+      <div class="side-label">WORKSPACE</div>
+      <nav aria-label="Workspace">
+        <a href="#scanner" class="nav-item active" aria-current="page"><span aria-hidden="true">⌁</span> URL scanner</a>
+        <a href="#methodology" class="nav-item"><span aria-hidden="true">◎</span> How it works</a>
+        <a href="#model-results" class="nav-item"><span aria-hidden="true">▥</span> Results</a>
+        <a href="#guidance" class="nav-item"><span aria-hidden="true">▤</span> Safety guidance</a>
+      </nav>
+      <div class="sidebar-bottom"><div class="status-pill"><i id="api-dot" aria-hidden="true"></i><span id="api-status">Checking engine</span></div><p>Designed to analyze URLs without opening the destination website.</p><span class="version">BLACKTRACE / v2.0</span></div>
+    </aside>
+    <div class="content-wrap">
+      <header class="topbar"><div class="breadcrumbs">WORKSPACE <span>/</span> <strong>URL SCANNER</strong></div><div class="topbar-right"><span class="live-dot" aria-hidden="true"></span> URL RISK ANALYSIS <span class="topbar-divider"></span> <span class="edition">SECURITY CONSOLE</span></div></header>
+      <main id="scanner" class="main-content">
+        <div class="eyebrow"><span class="eyebrow-line"></span> LINK SECURITY / ANALYSIS ENGINE</div>
+        <section class="hero" aria-labelledby="page-title"><div><h1 id="page-title">Know the link.<br><em>Before you click.</em></h1><p class="hero-sub">Phishing websites impersonate trusted services to steal sensitive information. Evaluate a URL's risk profile using machine learning before you trust it.</p></div><div class="hero-mark" aria-hidden="true"><span>BT</span><small>01 / ANALYZE</small></div></section>
+        <section class="scanner-panel" aria-labelledby="scan-heading"><div class="panel-topline"><span class="micro-label">01 — RUN ANALYSIS</span><span class="micro-detail">SVM + KNN</span></div><h2 id="scan-heading">Inspect a website address</h2><p class="panel-description">Paste a full URL or domain name. We'll inspect its structure and patterns—without navigating to the website.</p>
+          <form id="scan-form" novalidate><label for="url-input" class="form-label">WEBSITE URL</label><div class="input-row"><span class="input-prefix" aria-hidden="true">↗</span><input id="url-input" type="text" inputmode="url" placeholder="https://example.com/login" maxlength="2048" autocomplete="off" autocapitalize="none" spellcheck="false" required aria-describedby="input-hint"><button type="submit" id="analyze-btn"><span id="button-label">Analyze URL</span><span aria-hidden="true">→</span></button></div><div id="input-hint" class="input-footer"><span>Only HTTP(S) URLs are supported</span><span>MAX 2,048 CHARACTERS</span></div></form>
+          <div id="error-box" class="notice error hidden" role="alert"></div><div id="loader" class="loading hidden" role="status" aria-live="polite"><span class="loading-spinner" aria-hidden="true"></span><span>Analyzing URL patterns and model signals…</span></div>
+        </section>
+        <section id="results" class="results hidden" aria-live="polite" aria-label="Analysis results"><div class="section-heading"><div><div class="eyebrow">02 / ANALYSIS REPORT</div><h2>Security assessment</h2></div><button id="copy-result" type="button" class="secondary-button">Copy report <span aria-hidden="true">↗</span></button></div>
+          <div id="verdict-banner" class="verdict-panel"><div class="verdict-left"><span id="verdict-icon" class="verdict-icon" aria-hidden="true">!</span><div><div class="micro-label">MODEL VERDICT</div><h3 id="verdict-text">—</h3><p id="analyzed-url" class="analyzed-url"></p></div></div><div class="confidence-block"><span class="micro-label">MODEL CONFIDENCE*</span><strong id="confidence-val">—</strong></div></div>
+          <div id="reputation-note" class="notice subtle hidden"></div>
+          <div class="result-grid"><div class="data-panel"><div class="panel-topline"><span class="micro-label">MODEL SIGNALS</span><span class="micro-detail">PHISHING PROBABILITY</span></div><div class="model-row"><div class="model-heading"><span>SVM</span><strong id="svm-prob-val">—</strong></div><div class="meter"><div id="svm-bar" class="meter-fill"></div></div><p>Linear support-vector classifier</p></div><div class="model-row"><div class="model-heading"><span>KNN</span><strong id="knn-prob-val">—</strong></div><div class="meter"><div id="knn-bar" class="meter-fill"></div></div><p>Nearest-neighbor URL pattern comparison</p></div><p class="footnote">*Confidence is based on model output, not a calibrated guarantee. Higher phishing probability indicates greater model-estimated risk.</p></div><div class="data-panel"><div class="panel-topline"><span class="micro-label">EXPLANATION</span><span class="micro-detail">DESCRIPTIVE FEATURE SIGNALS</span></div><h3 class="data-title">SVM character-pattern contributions</h3><div id="threat-chart" class="feature-list"><p class="muted">Explanation will appear after analysis.</p></div><p class="footnote">Positive values indicate similarity to phishing-class feature patterns; negative values indicate similarity to legitimate-class patterns. These are linear SVM n-gram contributions, not explanations of KNN or the combined score.</p></div></div>
+          <p class="result-caveat">A legitimate verdict does not certify a website as trustworthy. Confirm the domain independently before entering passwords or payment information.</p>
+        </section>
+        <section id="methodology" class="info-section"><div class="section-heading"><div><div class="eyebrow">03 / DETECTION SYSTEM</div><h2>Two models. One assessment.</h2></div></div><div class="how-grid"><article><span class="step-num">01 / EXTRACT</span><h3>URL features</h3><p>Analyze the address format, hostname, length, special characters, and other structural indicators.</p></article><article><span class="step-num">02 / CLASSIFY</span><h3>Ensemble inference</h3><p>Combine SVM (80%) and KNN (20%) scores with a validated decision threshold.</p></article><article><span class="step-num">03 / EXPLAIN</span><h3>Evidence-led results</h3><p>Present model probabilities and descriptive feature signals for clearer interpretation.</p></article></div></section>
+        <section id="guidance" class="guidance"><div><div class="eyebrow">SECURITY NOTE</div><h2>Stay ahead of the impersonation.</h2><p>Never enter passwords or payment details through unexpected links. Open important services from a saved bookmark or by typing the known official address yourself.</p></div><span class="guidance-glyph" aria-hidden="true">↗</span></section>
+        <footer><span>© BLACKTRACE • URL RISK INTELLIGENCE</span><span>DECISIONS INFORMED BY DATA, NOT GUARANTEED BY IT</span></footer>
+      </main>
+      <main id="model-results" class="main-content" aria-labelledby="model-results-title" hidden></main>
+    </div>
+  </div>
+  <script src="/assets/blacktrace-results.js" defer></script>
+</body>
+</html>

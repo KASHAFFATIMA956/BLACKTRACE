@@ -1,0 +1,134 @@
+{
+  "svm": {
+    "accuracy": 0.958,
+    "precision": 0.9717374316228184,
+    "recall": 0.9425214754926731,
+    "f1": 0.9569065025009619,
+    "fpr": 0.026843146956952006,
+    "fnr": 0.057478524507326934,
+    "roc_auc": 0.9920671097738525,
+    "confusion_matrix": [
+      [
+        7867,
+        217
+      ],
+      [
+        455,
+        7461
+      ]
+    ],
+    "sample_count": 16000
+  },
+  "knn": {
+    "accuracy": 0.8665,
+    "precision": 0.8928765633496466,
+    "recall": 0.829711975745326,
+    "f1": 0.8601361969617601,
+    "fpr": 0.0974764967837704,
+    "fnr": 0.17028802425467407,
+    "roc_auc": 0.948292877414735,
+    "confusion_matrix": [
+      [
+        7296,
+        788
+      ],
+      [
+        1348,
+        6568
+      ]
+    ],
+    "sample_count": 16000
+  },
+  "ensemble": {
+    "accuracy": 0.9568125,
+    "precision": 0.977654369959011,
+    "recall": 0.9340576048509348,
+    "f1": 0.9553588733122295,
+    "fpr": 0.020905492330529442,
+    "fnr": 0.06594239514906518,
+    "roc_auc": 0.9921344609493197,
+    "confusion_matrix": [
+      [
+        7915,
+        169
+      ],
+      [
+        522,
+        7394
+      ]
+    ],
+    "sample_count": 16000
+  },
+  "unseen_exact_urls": {
+    "accuracy": 0.9552169592580325,
+    "precision": 0.9746740596433389,
+    "recall": 0.9276850663243474,
+    "f1": 0.9505992399883075,
+    "fpr": 0.020905492330529442,
+    "fnr": 0.07231493367565255,
+    "roc_auc": 0.9913670332567802,
+    "confusion_matrix": [
+      [
+        7915,
+        169
+      ],
+      [
+        507,
+        6504
+      ]
+    ],
+    "sample_count": 15095
+  },
+  "unseen_training_hosts": {
+    "accuracy": 0.9344138303619665,
+    "precision": 0.9648701723761728,
+    "recall": 0.9083812654067379,
+    "f1": 0.9357739921701407,
+    "fpr": 0.03669933895600638,
+    "fnr": 0.09161873459326211,
+    "roc_auc": 0.9828898933672524,
+    "confusion_matrix": [
+      [
+        4226,
+        161
+      ],
+      [
+        446,
+        4422
+      ]
+    ],
+    "sample_count": 9255
+  },
+  "validation": {
+    "accuracy": 0.9375450974104065,
+    "precision": 0.9537266567509503,
+    "recall": 0.920414673046252,
+    "f1": 0.9367746124502881,
+    "fpr": 0.04513944865387716,
+    "fnr": 0.07958532695374801,
+    "roc_auc": 0.9844321096881403,
+    "confusion_matrix": [
+      [
+        5923,
+        280
+      ],
+      [
+        499,
+        5771
+      ]
+    ],
+    "sample_count": 12473
+  },
+  "training": {
+    "source": "data/kaggle_train.pkl",
+    "test_source": "data/kaggle_test.pkl",
+    "fit_count": 49140,
+    "validation_count": 12473,
+    "test_count": 16000,
+    "svm_weight": 0.8,
+    "decision_threshold": 0.5500000000000003,
+    "feature_type": "character n-gram TF-IDF (2-5) for SVM; 64D SVD for KNN",
+    "model_selection": "train validation only, test kept held out",
+    "note": "Test split originates from supplied project data and overlaps in exact URLs and domains; unseen-URL/host subsets are reported separately. URL-only classification is not verified website safety."
+  }
+}

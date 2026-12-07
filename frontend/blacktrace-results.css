@@ -1,0 +1,100 @@
+#model-results[hidden], #scanner[hidden] { display: none; }
+
+#model-results {
+  display: grid;
+  gap: 20px;
+}
+
+#model-results .bt-hero h1 {
+  margin: 10px 0 4px;
+  font-family: var(--display);
+  font-size: clamp(2rem, 4.5vw, 3.5rem);
+  line-height: 1.15;
+}
+
+#model-results .bt-hero em {
+  color: var(--lime);
+  font-style: normal;
+}
+
+#model-results .bt-hero p, #model-results .bt-note {
+  margin: 8px 0 0;
+  color: var(--muted);
+}
+
+#model-results .bt-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(245px, 100%), 1fr));
+  gap: 14px;
+}
+
+#model-results .bt-panel {
+  min-width: 0;
+  padding: clamp(14px, 2vw, 22px);
+  background: var(--surface);
+  border: 1px solid var(--line);
+  border-radius: var(--radius);
+}
+
+#model-results .bt-panel h2, #model-results .bt-section-title {
+  margin: 0 0 10px;
+  font-size: 1.1rem;
+}
+
+#model-results .bt-score {
+  color: var(--lime);
+  font: 700 clamp(1.8rem, 4vw, 2.5rem) var(--display);
+}
+
+#model-results .bt-accuracy-chart {
+  display: block;
+  width: 100%;
+  max-width: 780px;
+  margin: auto;
+}
+
+#model-results .bt-accuracy-chart text {
+  fill: var(--muted);
+  font-size: 16px;
+}
+
+#model-results .bt-accuracy-chart .bt-bar-label {
+  fill: var(--text);
+  font-weight: 700;
+}
+
+#model-results .bt-gridline { stroke: var(--line); }
+#model-results .bt-bar-0 { fill: var(--lime); }
+#model-results .bt-bar-1 { fill: var(--muted); }
+#model-results .bt-bar-2 { fill: var(--safe); }
+
+#model-results .bt-matrix {
+  width: 100%;
+  table-layout: fixed;
+  border-spacing: 4px;
+  text-align: center;
+  font-size: 0.8rem;
+}
+
+#model-results .bt-matrix caption {
+  color: var(--muted);
+  text-align: left;
+}
+
+#model-results .bt-matrix th { color: var(--muted); }
+#model-results .bt-matrix td {
+  border-radius: 6px;
+  padding: 9px 2px;
+}
+
+#model-results .bt-matrix strong { display: block; font-size: 1rem; }
+#model-results .bt-correct { color: var(--bg); background: var(--lime); }
+#model-results .bt-error { background: var(--surface-raised); }
+
+#model-results .bt-details { margin: 10px 0 0; }
+#model-results .bt-details div {
+  border-top: 1px solid var(--line);
+  padding: 7px 0;
+}
+#model-results .bt-details dt { color: var(--muted); font-size: 0.83rem; }
+#model-results .bt-details dd { margin: 0; overflow-wrap: anywhere; }
